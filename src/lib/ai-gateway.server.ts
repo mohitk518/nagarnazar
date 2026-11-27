@@ -5,7 +5,7 @@
  * The timeout covers the wait for the first response bytes, so streamed chat replies are
  * not cut off once they have started.
  */
-export const AI_GATEWAY_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
+export const AI_GATEWAY_URL = "https://ai-gateway.vercel.sh/v1/chat/completions";
 /** Kept below the browser's 15 s per-attempt timeout so the server answers first. */
 export const AI_SERVER_TIMEOUT_MS = 13_000;
 

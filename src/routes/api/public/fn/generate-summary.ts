@@ -33,8 +33,8 @@ const handler = async (req: Request): Promise<Response> => {
     if (!isOwnerFresh && !(await canManageCity(caller, owned.city))) return jsonError(403, "Not allowed for this complaint");
     const priority = owned.priority;
 
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    const AI_KEY = (process.env["AI_GATEWAY_API_KEY"] ?? process.env["VERCEL_OIDC_TOKEN"]);
+    if (!AI_KEY) throw new Error("AI gateway is not configured");
 
     const prompt = `You are a civic complaint AI assistant. Analyze this citizen complaint and return a JSON object with these fields:
 1. "summary": A concise 1-2 sentence summary highlighting issue type, location, and urgency.
@@ -54,11 +54,11 @@ Return ONLY valid JSON, no markdown, no explanation.`;
     const response = await callAiGateway({
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${AI_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash-lite",
+        model: "openai/gpt-4o-mini",
         messages: [{ role: "user", content: prompt }],
         stream: false,
         tools: [

@@ -82,15 +82,15 @@ const handler = async (req: Request): Promise<Response> => {
     let error: string | null = null;
 
     const TWILIO_KEY = process.env["TWILIO_API_KEY"];
-    const LOVABLE_KEY = process.env["LOVABLE_API_KEY"];
+    const AI_KEY = (process.env["AI_GATEWAY_API_KEY"] ?? process.env["VERCEL_OIDC_TOKEN"]);
     const TWILIO_FROM = process.env["TWILIO_FROM_NUMBER"];
 
-    if (TWILIO_KEY && LOVABLE_KEY && TWILIO_FROM) {
+    if (TWILIO_KEY && AI_KEY && TWILIO_FROM) {
       try {
         const resp = await fetch(`https://connector-gateway.lovable.dev/twilio/Messages.json`, {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${LOVABLE_KEY}`,
+            Authorization: `Bearer ${AI_KEY}`,
             "X-Connection-Api-Key": TWILIO_KEY,
             "Content-Type": "application/x-www-form-urlencoded",
           },

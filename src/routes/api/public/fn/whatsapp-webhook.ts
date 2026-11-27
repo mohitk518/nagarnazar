@@ -92,19 +92,19 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Use AI to extract structured complaint data
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
+    const AI_KEY = (process.env["AI_GATEWAY_API_KEY"] ?? process.env["VERCEL_OIDC_TOKEN"]);
     let title = body.slice(0, 60) || "WhatsApp complaint";
     let description = body || "Submitted via WhatsApp";
     let category = "other";
     let priority = "medium";
 
-    if (LOVABLE_API_KEY && body.trim().length > 5) {
+    if (AI_KEY && body.trim().length > 5) {
       try {
         const aiResp = await callAiGateway({
           method: "POST",
-          headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, "Content-Type": "application/json" },
+          headers: { Authorization: `Bearer ${AI_KEY}`, "Content-Type": "application/json" },
           body: JSON.stringify({
-            model: "google/gemini-2.5-flash",
+            model: "openai/gpt-4o-mini",
             messages: [
               { role: "system", content: "Extract a civic complaint from this WhatsApp message. Translate non-English to English." },
               { role: "user", content: body },

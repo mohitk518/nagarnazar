@@ -29,8 +29,8 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    const AI_KEY = (process.env["AI_GATEWAY_API_KEY"] ?? process.env["VERCEL_OIDC_TOKEN"]);
+    if (!AI_KEY) throw new Error("AI gateway is not configured");
 
     // Fetch recent complaints for context
     const supabaseUrl = process.env["SUPABASE_URL"]!;
@@ -77,11 +77,11 @@ Guidelines:
     const response = await callAiGateway({
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${AI_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
+        model: "openai/gpt-4o-mini",
         messages: [
           { role: "system", content: systemPrompt },
           ...messages,
