@@ -161,7 +161,7 @@ const PosterSheet = ({ complaint, pageBreakAfter = false }: PosterSheetProps) =>
       </div>
 
       <div className="px-10 py-4 bg-gray-900 text-gray-300 flex items-center justify-between text-[10px]">
-        <div className="font-mono">nagarnazar.lovable.app</div>
+        <div className="font-mono">nagarnazar.vercel.app</div>
         <div className="uppercase tracking-widest">{tx("Posted by the community · Please do not remove")}</div>
       </div>
     </div>

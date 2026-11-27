@@ -5,7 +5,7 @@
 
 Team SANT — Mohit Katara (Team Lead) · Built for **RunUp Coders Hackathon 2026** (Round 2) · Formerly "Civic Tracker" · Pilot city: Ratlam, Madhya Pradesh
 
-- **Live app:** https://nagarnazar.lovable.app
+- **Live app:** https://nagarnazar.vercel.app
 - **GitHub:** https://github.com/mohitk518/nagarnazar
 - **What changed in this hackathon:** [New in RunUp Coders Hackathon 2026](#new-in-runup-coders-hackathon-2026)
 

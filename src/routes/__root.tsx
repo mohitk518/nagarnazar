@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "NagarNazar" },
       { property: "og:title", content: "NagarNazar — Your city, under watch" },
       { property: "og:description", content: "Every complaint tracked, every fix proven." },
-      { property: "og:url", content: "https://nagarnazar.lovable.app" },
+      { property: "og:url", content: "https://nagarnazar.vercel.app" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
